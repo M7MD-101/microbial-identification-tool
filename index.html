@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Microbial Identification Tool</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #ede7f6);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 95%;
+      max-width: 1100px;
+    }
+    h2 {
+      text-align: center;
+      color: #3949ab;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card label {
+      font-weight: bold;
+      color: #333;
+      display: block;
+      margin-bottom: 8px;
+    }
+    select {
+      width: 100%;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #3949ab;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #5c6bc0;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 28px;
+      color: #1e88e5;
+    }
+    #microImage {
+      display: none;
+      margin: 20px auto;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Microbial Identification Tool</h2>
+    <div class="grid">
+      <div class="card"><label>Gram stain</label><select id="gram"><option value="positive">Gram +</option><option value="negative">Gram -</option></select></div>
+      <div class="card"><label>Shape</label><select id="shape"><option value="bacilli">Bacilli</option><option value="cocci">Cocci</option></select></div>
+      <div class="card"><label>Oxygen requirement</label><select id="oxygen"><option value="facultative">Facultative anaerobe</option><option value="aerobe">Aerobe</option><option value="anaerobe">Anaerobe</option></select></div>
+      <div class="card"><label>Mannitol Salt Agar (MSA)</label><select id="msa"><option value="positive">Growth + Yellow</option><option value="negative">No growth</option></select></div>
+      <div class="card"><label>MacConkey Agar</label><select id="macconkey"><option value="yes">Growth</option><option value="no">No growth</option></select></div>
+      <div class="card"><label>Cetrimide Agar</label><select id="cetrimide"><option value="yes">Growth</option><option value="no">No growth</option></select></div>
+      <div class="card"><label>EMB Agar</label><select id="emb"><option value="yes">Growth</option><option value="no">No growth</option></select></div>
+      <div class="card"><label>Temperature tolerance</label><select id="temp"><option value="37">Growth at 37°C only</option><option value="4">Growth at 4°C</option><option value="70">Growth at 70°C</option></select></div>
+      <div class="card"><label>Salt tolerance</label><select id="salt"><option value="1">Growth at 1% only</option><option value="10">Growth at 10%</option><option value="15">Growth at 15%</option></select></div>
+      <div class="card"><label>pH tolerance</label><select id="ph"><option value="7_10">Growth at pH 7 & 10</option><option value="3">Growth at pH 3</option></select></div>
+      <div class="card"><label>Catalase test</label><select id="catalase"><option value="positive">Positive</option><option value="negative">Negative</option></select></div>
+      <div class="card"><label>Oxidase test</label><select id="oxidase"><option value="positive">Positive</option><option value="negative">Negative</option></select></div>
+      <div class="card"><label>UV exposure</label><select id="uv"><option value="1">Growth at 1 min</option><option value="5">No growth at 5 min</option><option value="10">No growth at 10 min</option></select></div>
+    </div>
+    <button onclick="identify()">Identify Microorganism</button>
+    <div id="result"></div>
+    <img id="microImage" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa9srkW6FuT_ziEsvGNsU1HghU1HN_61no1w" alt="Lactobacillus spp. microscopic image">
+  </div>
+
+  <script>
+    function identify() {
+      const gram = document.getElementById('gram').value;
+      const shape = document.getElementById('shape').value;
+      const oxygen = document.getElementById('oxygen').value;
+      const msa = document.getElementById('msa').value;
+      const macconkey = document.getElementById('macconkey').value;
+      const cetrimide = document.getElementById('cetrimide').value;
+      const emb = document.getElementById('emb').value;
+      const temp = document.getElementById('temp').value;
+      const salt = document.getElementById('salt').value;
+      const ph = document.getElementById('ph').value;
+      const catalase = document.getElementById('catalase').value;
+      const oxidase = document.getElementById('oxidase').value;
+      const uv = document.getElementById('uv').value;
+
+      let organism = "Unknown organism";
+
+      if (gram === "positive" && shape === "bacilli" &&
+          oxygen === "facultative" && msa === "positive" &&
+          macconkey === "no" && cetrimide === "no" && emb === "no" &&
+          temp === "37" && salt === "1" && ph === "7_10" &&
+          catalase === "negative" && oxidase === "negative" &&
+          uv === "1") {
+        organism = "Likely organism: Lactobacillus spp.";
+        document.getElementById('microImage').style.display = "block";
+      } else {
+        document.getElementById('microImage').style.display = "none";
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerText = organism;
+    }
+  </script>
+</body>
+</html>
